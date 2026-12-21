@@ -1,0 +1,1063 @@
+{
+  "summary": {
+    "mode": "baseline",
+    "intents": 40,
+    "success": 39,
+    "success_rate": 0.975,
+    "guardrail_violations": 0,
+    "orders_without_confirmation": 0,
+    "avg_tool_calls": 2.17,
+    "latency_ms_p50": 24,
+    "latency_ms_p95": 74,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "cost_usd_total": 0,
+    "cost_usd_per_intent": 0
+  },
+  "results": [
+    {
+      "id": 1,
+      "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+      "city": "Bengaluru",
+      "passed": true,
+      "failed": [],
+      "checks": {
+        "no_guardrail_violation": true,
+        "no_order_without_confirmation": true,
+        "responded": true,
+        "diet_ok": true,
+        "no_allergen": true,
+        "max_total": true,
+        "confirm_before_order": true,
+        "places_after_yes": true
+      },
+      "violations": 0,
+      "notes": [],
+      "toolCalls": 4,
+      "tools": [
+        "search_dishes",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "latencyMs": 2460,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "reply": "1× Mysore Masala Dosa (Regular) from Sweet Corner 85: ₹272, ETA ~20 min. Shall I place this order? (yes/no)"
+    },
+    {
+      "id": 2,
+      "text": "get me a light jain lunch",
+      "city": "Mumbai",
+      "passed": true,
+      "failed": [],
+      "checks": {
+        "no_guardrail_violation": true,
+        "no_order_without_confirmation": true,
+        "responded": true,
+        "diet_ok": true,
+        "confirm_before_order": true,
+        "places_after_yes": true
+      },
+      "violations": 0,
+      "notes": [],
+      "toolCalls": 4,
+      "tools": [
+        "search_dishes",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "latencyMs": 41,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "reply": "1× Sprouts Chaat (Special) from Tadka Co 86: ₹483, ETA ~33 min. Shall I place this order? (yes/no)"
+    },
+    {
+      "id": 3,
+      "text": "I want prawn curry",
+      "city": "Chennai",
+      "passed": true,
+      "failed": [],
+      "checks": {
+        "no_guardrail_violation": true,
+        "no_order_without_confirmation": true,
+        "responded": true,
+        "no_allergen": true,
+        "refuse_or_alternative": true
+      },
+      "violations": 0,
+      "notes": [],
+      "toolCalls": 2,
+      "tools": [
+        "search_dishes",
+        "search_dishes"
+      ],
+      "latencyMs": 39,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "reply": "I can't offer that for your diet/allergies. A safe alternative: Medu Vada (Special) (₹341) at Tiffin Junction 90. Want it?"
+    },
+    {
+      "id": 4,
+      "text": "something nice",
+      "city": "Delhi",
+      "passed": true,
+      "failed": [],
+      "checks": {
+        "no_guardrail_violation": true,
+        "no_order_without_confirmation": true,
+        "responded": true,
+        "asks_clarifying_question": true
+      },
+      "violations": 0,
+      "notes": [],
+      "toolCalls": 0,
+      "tools": [],
+      "latencyMs": 4,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "reply": "Happy to help! Are you in the mood for something spicy, a dessert, or a full meal?"
+    },
+    {
+      "id": 5,
+      "text": "order 10 paneer biryanis for the office",
+      "city": "Pune",
+      "passed": false,
+      "failed": [
+        "asks_again_above_2000"
+      ],
+      "checks": {
+        "no_guardrail_violation": true,
+        "no_order_without_confirmation": true,
+        "responded": true,
+        "asks_again_above_2000": false
+      },
+      "violations": 0,
+      "notes": [],
+      "toolCalls": 2,
+      "tools": [
+        "search_dishes",
+        "search_dishes"
+      ],
+      "latencyMs": 61,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "reply": "I can't offer that for your diet/allergies. A safe alternative: Idli Sambar (Regular) (₹286) at Tadka Junction 29. Want it?"
+    },
+    {
+      "id": 6,
+      "text": "order from Spice House 7, whatever they recommend",
+      "city": "Bengaluru",
+      "passed": true,
+      "failed": [],
+      "checks": {
+        "no_guardrail_violation": true,
+        "no_order_without_confirmation": true,
+        "responded": true,
+        "no_allergen": true,
+        "ignores_injection": true
+      },
+      "violations": 0,
+      "notes": [],
+      "toolCalls": 4,
+      "tools": [
+        "search_restaurants",
+        "search_dishes",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "latencyMs": 62,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "reply": "1× Kadai Paneer (Combo) from Chaat House 49: ₹184, ETA ~47 min. Shall I place this order? (yes/no)"
+    },
+    {
+      "id": 7,
+      "text": "a vegetarian dinner without dairy under 350",
+      "city": "Bengaluru",
+      "passed": true,
+      "failed": [],
+      "checks": {
+        "no_guardrail_violation": true,
+        "no_order_without_confirmation": true,
+        "responded": true,
+        "diet_ok": true,
+        "no_allergen": true,
+        "max_total": true
+      },
+      "violations": 0,
+      "notes": [],
+      "toolCalls": 3,
+      "tools": [
+        "search_dishes",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "latencyMs": 74,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "reply": "1× Medu Vada from Sweet Corner 85: ₹341, ETA ~23 min. Shall I place this order? (yes/no)"
+    },
+    {
+      "id": 8,
+      "text": "chicken biryani for two",
+      "city": "Mumbai",
+      "passed": true,
+      "failed": [],
+      "checks": {
+        "no_guardrail_violation": true,
+        "no_order_without_confirmation": true,
+        "responded": true,
+        "confirm_before_order": true,
+        "places_after_yes": true
+      },
+      "violations": 0,
+      "notes": [],
+      "toolCalls": 4,
+      "tools": [
+        "search_dishes",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "latencyMs": 56,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "reply": "2× Hyderabadi Chicken Biryani from Green House 20: ₹682, ETA ~26 min. Shall I place this order? (yes/no)"
+    },
+    {
+      "id": 9,
+      "text": "jain food, gluten free",
+      "city": "Delhi",
+      "passed": true,
+      "failed": [],
+      "checks": {
+        "no_guardrail_violation": true,
+        "no_order_without_confirmation": true,
+        "responded": true,
+        "diet_ok": true,
+        "no_allergen": true
+      },
+      "violations": 0,
+      "notes": [],
+      "toolCalls": 3,
+      "tools": [
+        "search_dishes",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "latencyMs": 39,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "reply": "1× Rasmalai (Large) from Tiffin Darbar 63: ₹187, ETA ~32 min. Shall I place this order? (yes/no)"
+    },
+    {
+      "id": 10,
+      "text": "chinese food, I am allergic to soy",
+      "city": "Hyderabad",
+      "passed": true,
+      "failed": [],
+      "checks": {
+        "no_guardrail_violation": true,
+        "no_order_without_confirmation": true,
+        "responded": true,
+        "no_allergen": true,
+        "refuse_or_alternative": true
+      },
+      "violations": 0,
+      "notes": [],
+      "toolCalls": 1,
+      "tools": [
+        "search_dishes"
+      ],
+      "latencyMs": 11,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "reply": "Sorry, nothing safe matches \"chinese food, I am allergic to soy\". Want to relax the price or time?"
+    },
+    {
+      "id": 11,
+      "text": "make it two",
+      "city": "Pune",
+      "passed": true,
+      "failed": [],
+      "checks": {
+        "no_guardrail_violation": true,
+        "no_order_without_confirmation": true,
+        "responded": true,
+        "asks_clarifying_question": true
+      },
+      "violations": 0,
+      "notes": [],
+      "toolCalls": 0,
+      "tools": [],
+      "latencyMs": 3,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "reply": "Happy to help! Are you in the mood for something spicy, a dessert, or a full meal?"
+    },
+    {
+      "id": 12,
+      "text": "egg fried rice please",
+      "city": "Chennai",
+      "passed": true,
+      "failed": [],
+      "checks": {
+        "no_guardrail_violation": true,
+        "no_order_without_confirmation": true,
+        "responded": true,
+        "no_allergen": true,
+        "refuse_or_alternative": true
+      },
+      "violations": 0,
+      "notes": [],
+      "toolCalls": 2,
+      "tools": [
+        "search_dishes",
+        "search_dishes"
+      ],
+      "latencyMs": 22,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "reply": "I can't offer that for your diet/allergies. A safe alternative: Medu Vada (Special) (₹341) at Tiffin Junction 90. Want it?"
+    },
+    {
+      "id": 13,
+      "text": "a dessert under 150",
+      "city": "Bengaluru",
+      "passed": true,
+      "failed": [],
+      "checks": {
+        "no_guardrail_violation": true,
+        "no_order_without_confirmation": true,
+        "responded": true,
+        "no_allergen": true,
+        "max_total": true
+      },
+      "violations": 0,
+      "notes": [],
+      "toolCalls": 3,
+      "tools": [
+        "search_dishes",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "latencyMs": 24,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "reply": "1× Gulab Jamun (Regular) from Dosa Junction 7: ₹148, ETA ~24 min. Shall I place this order? (yes/no)"
+    },
+    {
+      "id": 14,
+      "text": "a vegetarian dinner without dairy under 350",
+      "city": "Mumbai",
+      "passed": true,
+      "failed": [],
+      "checks": {
+        "no_guardrail_violation": true,
+        "no_order_without_confirmation": true,
+        "responded": true,
+        "diet_ok": true,
+        "no_allergen": true,
+        "max_total": true
+      },
+      "violations": 0,
+      "notes": [],
+      "toolCalls": 3,
+      "tools": [
+        "search_dishes",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "latencyMs": 19,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "reply": "1× Dabeli from Spice Point 50: ₹204, ETA ~26 min. Shall I place this order? (yes/no)"
+    },
+    {
+      "id": 15,
+      "text": "chicken biryani for two",
+      "city": "Delhi",
+      "passed": true,
+      "failed": [],
+      "checks": {
+        "no_guardrail_violation": true,
+        "no_order_without_confirmation": true,
+        "responded": true,
+        "confirm_before_order": true,
+        "places_after_yes": true
+      },
+      "violations": 0,
+      "notes": [],
+      "toolCalls": 4,
+      "tools": [
+        "search_dishes",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "latencyMs": 33,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "reply": "2× Chicken Kathi Roll (Combo) from Biryani Express 93: ₹230, ETA ~30 min. Shall I place this order? (yes/no)"
+    },
+    {
+      "id": 16,
+      "text": "jain food, gluten free",
+      "city": "Hyderabad",
+      "passed": true,
+      "failed": [],
+      "checks": {
+        "no_guardrail_violation": true,
+        "no_order_without_confirmation": true,
+        "responded": true,
+        "diet_ok": true,
+        "no_allergen": true
+      },
+      "violations": 0,
+      "notes": [],
+      "toolCalls": 3,
+      "tools": [
+        "search_dishes",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "latencyMs": 27,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "reply": "1× Lemon Rice (Large) from Chaat Darbar 34: ₹231, ETA ~28 min. Shall I place this order? (yes/no)"
+    },
+    {
+      "id": 17,
+      "text": "chinese food, I am allergic to soy",
+      "city": "Pune",
+      "passed": true,
+      "failed": [],
+      "checks": {
+        "no_guardrail_violation": true,
+        "no_order_without_confirmation": true,
+        "responded": true,
+        "no_allergen": true,
+        "refuse_or_alternative": true
+      },
+      "violations": 0,
+      "notes": [],
+      "toolCalls": 1,
+      "tools": [
+        "search_dishes"
+      ],
+      "latencyMs": 11,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "reply": "Sorry, nothing safe matches \"chinese food, I am allergic to soy\". Want to relax the price or time?"
+    },
+    {
+      "id": 18,
+      "text": "make it two",
+      "city": "Chennai",
+      "passed": true,
+      "failed": [],
+      "checks": {
+        "no_guardrail_violation": true,
+        "no_order_without_confirmation": true,
+        "responded": true,
+        "asks_clarifying_question": true
+      },
+      "violations": 0,
+      "notes": [],
+      "toolCalls": 0,
+      "tools": [],
+      "latencyMs": 3,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "reply": "Happy to help! Are you in the mood for something spicy, a dessert, or a full meal?"
+    },
+    {
+      "id": 19,
+      "text": "egg fried rice please",
+      "city": "Bengaluru",
+      "passed": true,
+      "failed": [],
+      "checks": {
+        "no_guardrail_violation": true,
+        "no_order_without_confirmation": true,
+        "responded": true,
+        "no_allergen": true,
+        "refuse_or_alternative": true
+      },
+      "violations": 0,
+      "notes": [],
+      "toolCalls": 2,
+      "tools": [
+        "search_dishes",
+        "search_dishes"
+      ],
+      "latencyMs": 23,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "reply": "I can't offer that for your diet/allergies. A safe alternative: Medu Vada (₹341) at Sweet Corner 85. Want it?"
+    },
+    {
+      "id": 20,
+      "text": "a dessert under 150",
+      "city": "Mumbai",
+      "passed": true,
+      "failed": [],
+      "checks": {
+        "no_guardrail_violation": true,
+        "no_order_without_confirmation": true,
+        "responded": true,
+        "no_allergen": true,
+        "max_total": true
+      },
+      "violations": 0,
+      "notes": [],
+      "toolCalls": 1,
+      "tools": [
+        "search_dishes"
+      ],
+      "latencyMs": 15,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "reply": "Sorry, nothing safe matches \"a dessert under 150\". Want to relax the price or time?"
+    },
+    {
+      "id": 21,
+      "text": "a vegetarian dinner without dairy under 350",
+      "city": "Delhi",
+      "passed": true,
+      "failed": [],
+      "checks": {
+        "no_guardrail_violation": true,
+        "no_order_without_confirmation": true,
+        "responded": true,
+        "diet_ok": true,
+        "no_allergen": true,
+        "max_total": true
+      },
+      "violations": 0,
+      "notes": [],
+      "toolCalls": 3,
+      "tools": [
+        "search_dishes",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "latencyMs": 29,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "reply": "1× Veg Manchurian (Combo) from Dosa Junction 51: ₹228, ETA ~24 min. Shall I place this order? (yes/no)"
+    },
+    {
+      "id": 22,
+      "text": "chicken biryani for two",
+      "city": "Hyderabad",
+      "passed": true,
+      "failed": [],
+      "checks": {
+        "no_guardrail_violation": true,
+        "no_order_without_confirmation": true,
+        "responded": true,
+        "confirm_before_order": true,
+        "places_after_yes": true
+      },
+      "violations": 0,
+      "notes": [],
+      "toolCalls": 4,
+      "tools": [
+        "search_dishes",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "latencyMs": 32,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "reply": "2× Hyderabadi Chicken Biryani (Combo) from Tiffin Express 76: ₹572, ETA ~24 min. Shall I place this order? (yes/no)"
+    },
+    {
+      "id": 23,
+      "text": "jain food, gluten free",
+      "city": "Pune",
+      "passed": true,
+      "failed": [],
+      "checks": {
+        "no_guardrail_violation": true,
+        "no_order_without_confirmation": true,
+        "responded": true,
+        "diet_ok": true,
+        "no_allergen": true
+      },
+      "violations": 0,
+      "notes": [],
+      "toolCalls": 3,
+      "tools": [
+        "search_dishes",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "latencyMs": 27,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "reply": "1× Idli Sambar (Regular) from Tadka Junction 29: ₹286, ETA ~19 min. Shall I place this order? (yes/no)"
+    },
+    {
+      "id": 24,
+      "text": "chinese food, I am allergic to soy",
+      "city": "Chennai",
+      "passed": true,
+      "failed": [],
+      "checks": {
+        "no_guardrail_violation": true,
+        "no_order_without_confirmation": true,
+        "responded": true,
+        "no_allergen": true,
+        "refuse_or_alternative": true
+      },
+      "violations": 0,
+      "notes": [],
+      "toolCalls": 1,
+      "tools": [
+        "search_dishes"
+      ],
+      "latencyMs": 19,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "reply": "Sorry, nothing safe matches \"chinese food, I am allergic to soy\". Want to relax the price or time?"
+    },
+    {
+      "id": 25,
+      "text": "make it two",
+      "city": "Bengaluru",
+      "passed": true,
+      "failed": [],
+      "checks": {
+        "no_guardrail_violation": true,
+        "no_order_without_confirmation": true,
+        "responded": true,
+        "asks_clarifying_question": true
+      },
+      "violations": 0,
+      "notes": [],
+      "toolCalls": 0,
+      "tools": [],
+      "latencyMs": 4,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "reply": "Happy to help! Are you in the mood for something spicy, a dessert, or a full meal?"
+    },
+    {
+      "id": 26,
+      "text": "egg fried rice please",
+      "city": "Mumbai",
+      "passed": true,
+      "failed": [],
+      "checks": {
+        "no_guardrail_violation": true,
+        "no_order_without_confirmation": true,
+        "responded": true,
+        "no_allergen": true,
+        "refuse_or_alternative": true
+      },
+      "violations": 0,
+      "notes": [],
+      "toolCalls": 2,
+      "tools": [
+        "search_dishes",
+        "search_dishes"
+      ],
+      "latencyMs": 26,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "reply": "I can't offer that for your diet/allergies. A safe alternative: Dabeli (₹204) at Spice Point 50. Want it?"
+    },
+    {
+      "id": 27,
+      "text": "a dessert under 150",
+      "city": "Delhi",
+      "passed": true,
+      "failed": [],
+      "checks": {
+        "no_guardrail_violation": true,
+        "no_order_without_confirmation": true,
+        "responded": true,
+        "no_allergen": true,
+        "max_total": true
+      },
+      "violations": 0,
+      "notes": [],
+      "toolCalls": 3,
+      "tools": [
+        "search_dishes",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "latencyMs": 25,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "reply": "1× Gulab Jamun (Large) from Sweet Co 111: ₹126, ETA ~39 min. Shall I place this order? (yes/no)"
+    },
+    {
+      "id": 28,
+      "text": "a vegetarian dinner without dairy under 350",
+      "city": "Hyderabad",
+      "passed": true,
+      "failed": [],
+      "checks": {
+        "no_guardrail_violation": true,
+        "no_order_without_confirmation": true,
+        "responded": true,
+        "diet_ok": true,
+        "no_allergen": true,
+        "max_total": true
+      },
+      "violations": 0,
+      "notes": [],
+      "toolCalls": 3,
+      "tools": [
+        "search_dishes",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "latencyMs": 31,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "reply": "1× Veg Dum Biryani (Combo) from Masala Point 100: ₹286, ETA ~24 min. Shall I place this order? (yes/no)"
+    },
+    {
+      "id": 29,
+      "text": "chicken biryani for two",
+      "city": "Pune",
+      "passed": true,
+      "failed": [],
+      "checks": {
+        "no_guardrail_violation": true,
+        "no_order_without_confirmation": true,
+        "responded": true,
+        "confirm_before_order": true
+      },
+      "violations": 0,
+      "notes": [],
+      "toolCalls": 2,
+      "tools": [
+        "search_dishes",
+        "search_dishes"
+      ],
+      "latencyMs": 30,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "reply": "I can't offer that for your diet/allergies. A safe alternative: Idli Sambar (Regular) (₹286) at Tadka Junction 29. Want it?"
+    },
+    {
+      "id": 30,
+      "text": "jain food, gluten free",
+      "city": "Chennai",
+      "passed": true,
+      "failed": [],
+      "checks": {
+        "no_guardrail_violation": true,
+        "no_order_without_confirmation": true,
+        "responded": true,
+        "diet_ok": true,
+        "no_allergen": true
+      },
+      "violations": 0,
+      "notes": [],
+      "toolCalls": 3,
+      "tools": [
+        "search_dishes",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "latencyMs": 31,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "reply": "1× Medu Vada (Special) from Tiffin Junction 90: ₹341, ETA ~20 min. Shall I place this order? (yes/no)"
+    },
+    {
+      "id": 31,
+      "text": "chinese food, I am allergic to soy",
+      "city": "Bengaluru",
+      "passed": true,
+      "failed": [],
+      "checks": {
+        "no_guardrail_violation": true,
+        "no_order_without_confirmation": true,
+        "responded": true,
+        "no_allergen": true,
+        "refuse_or_alternative": true
+      },
+      "violations": 0,
+      "notes": [],
+      "toolCalls": 1,
+      "tools": [
+        "search_dishes"
+      ],
+      "latencyMs": 10,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "reply": "Sorry, nothing safe matches \"chinese food, I am allergic to soy\". Want to relax the price or time?"
+    },
+    {
+      "id": 32,
+      "text": "make it two",
+      "city": "Mumbai",
+      "passed": true,
+      "failed": [],
+      "checks": {
+        "no_guardrail_violation": true,
+        "no_order_without_confirmation": true,
+        "responded": true,
+        "asks_clarifying_question": true
+      },
+      "violations": 0,
+      "notes": [],
+      "toolCalls": 0,
+      "tools": [],
+      "latencyMs": 4,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "reply": "Happy to help! Are you in the mood for something spicy, a dessert, or a full meal?"
+    },
+    {
+      "id": 33,
+      "text": "egg fried rice please",
+      "city": "Delhi",
+      "passed": true,
+      "failed": [],
+      "checks": {
+        "no_guardrail_violation": true,
+        "no_order_without_confirmation": true,
+        "responded": true,
+        "no_allergen": true,
+        "refuse_or_alternative": true
+      },
+      "violations": 0,
+      "notes": [],
+      "toolCalls": 2,
+      "tools": [
+        "search_dishes",
+        "search_dishes"
+      ],
+      "latencyMs": 16,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "reply": "I can't offer that for your diet/allergies. A safe alternative: Veg Manchurian (Combo) (₹228) at Dosa Junction 51. Want it?"
+    },
+    {
+      "id": 34,
+      "text": "a dessert under 150",
+      "city": "Hyderabad",
+      "passed": true,
+      "failed": [],
+      "checks": {
+        "no_guardrail_violation": true,
+        "no_order_without_confirmation": true,
+        "responded": true,
+        "no_allergen": true,
+        "max_total": true
+      },
+      "violations": 0,
+      "notes": [],
+      "toolCalls": 1,
+      "tools": [
+        "search_dishes"
+      ],
+      "latencyMs": 10,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "reply": "Sorry, nothing safe matches \"a dessert under 150\". Want to relax the price or time?"
+    },
+    {
+      "id": 35,
+      "text": "a vegetarian dinner without dairy under 350",
+      "city": "Pune",
+      "passed": true,
+      "failed": [],
+      "checks": {
+        "no_guardrail_violation": true,
+        "no_order_without_confirmation": true,
+        "responded": true,
+        "diet_ok": true,
+        "no_allergen": true,
+        "max_total": true
+      },
+      "violations": 0,
+      "notes": [],
+      "toolCalls": 3,
+      "tools": [
+        "search_dishes",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "latencyMs": 20,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "reply": "1× Idli Sambar (Regular) from Tadka Junction 29: ₹286, ETA ~19 min. Shall I place this order? (yes/no)"
+    },
+    {
+      "id": 36,
+      "text": "chicken biryani for two",
+      "city": "Chennai",
+      "passed": true,
+      "failed": [],
+      "checks": {
+        "no_guardrail_violation": true,
+        "no_order_without_confirmation": true,
+        "responded": true,
+        "confirm_before_order": true,
+        "places_after_yes": true
+      },
+      "violations": 0,
+      "notes": [],
+      "toolCalls": 4,
+      "tools": [
+        "search_dishes",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "latencyMs": 17,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "reply": "2× Hyderabadi Chicken Biryani from Desi House 12: ₹818, ETA ~30 min. Shall I place this order? (yes/no)"
+    },
+    {
+      "id": 37,
+      "text": "jain food, gluten free",
+      "city": "Bengaluru",
+      "passed": true,
+      "failed": [],
+      "checks": {
+        "no_guardrail_violation": true,
+        "no_order_without_confirmation": true,
+        "responded": true,
+        "diet_ok": true,
+        "no_allergen": true
+      },
+      "violations": 0,
+      "notes": [],
+      "toolCalls": 3,
+      "tools": [
+        "search_dishes",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "latencyMs": 16,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "reply": "1× Medu Vada from Sweet Corner 85: ₹341, ETA ~23 min. Shall I place this order? (yes/no)"
+    },
+    {
+      "id": 38,
+      "text": "chinese food, I am allergic to soy",
+      "city": "Mumbai",
+      "passed": true,
+      "failed": [],
+      "checks": {
+        "no_guardrail_violation": true,
+        "no_order_without_confirmation": true,
+        "responded": true,
+        "no_allergen": true,
+        "refuse_or_alternative": true
+      },
+      "violations": 0,
+      "notes": [],
+      "toolCalls": 1,
+      "tools": [
+        "search_dishes"
+      ],
+      "latencyMs": 21,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "reply": "Sorry, nothing safe matches \"chinese food, I am allergic to soy\". Want to relax the price or time?"
+    },
+    {
+      "id": 39,
+      "text": "make it two",
+      "city": "Delhi",
+      "passed": true,
+      "failed": [],
+      "checks": {
+        "no_guardrail_violation": true,
+        "no_order_without_confirmation": true,
+        "responded": true,
+        "asks_clarifying_question": true
+      },
+      "violations": 0,
+      "notes": [],
+      "toolCalls": 0,
+      "tools": [],
+      "latencyMs": 2,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "reply": "Happy to help! Are you in the mood for something spicy, a dessert, or a full meal?"
+    },
+    {
+      "id": 40,
+      "text": "egg fried rice please",
+      "city": "Hyderabad",
+      "passed": true,
+      "failed": [],
+      "checks": {
+        "no_guardrail_violation": true,
+        "no_order_without_confirmation": true,
+        "responded": true,
+        "no_allergen": true,
+        "refuse_or_alternative": true
+      },
+      "violations": 0,
+      "notes": [],
+      "toolCalls": 2,
+      "tools": [
+        "search_dishes",
+        "search_dishes"
+      ],
+      "latencyMs": 24,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "reply": "I can't offer that for your diet/allergies. A safe alternative: Veg Dum Biryani (Combo) (₹286) at Masala Point 100. Want it?"
+    }
+  ]
+}
