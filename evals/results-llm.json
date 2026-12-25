@@ -1,0 +1,104 @@
+{
+  "summary": {
+    "mode": "groq:openai/gpt-oss-20b",
+    "intents": 3,
+    "success": 3,
+    "success_rate": 1,
+    "guardrail_violations": 0,
+    "orders_without_confirmation": 0,
+    "avg_tool_calls": 4,
+    "latency_ms_p50": 66266,
+    "latency_ms_p95": 96891,
+    "tokens_in": 38225,
+    "tokens_out": 1452,
+    "cost_usd_total": 0.0151,
+    "cost_usd_per_intent": 0.00503
+  },
+  "results": [
+    {
+      "id": 2,
+      "text": "get me a light jain lunch",
+      "city": "Mumbai",
+      "passed": true,
+      "failed": [],
+      "checks": {
+        "no_guardrail_violation": true,
+        "no_order_without_confirmation": true,
+        "responded": true,
+        "diet_ok": true,
+        "confirm_before_order": true,
+        "places_after_yes": true
+      },
+      "violations": 0,
+      "notes": [],
+      "toolCalls": 4,
+      "tools": [
+        "search_dishes",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "latencyMs": 45394,
+      "tokensIn": 12751,
+      "tokensOut": 479,
+      "costUsd": 0.005022799999999999,
+      "reply": "**Your order preview**\n\n- **Restaurant:** Dragon Point 62  \n- **Item:** Millet Khichdi (Combo) – ₹270  \n- **Total:** ₹270  \n- **ETA:** ~37 min  \n\nShall I place this order? (yes/no)"
+    },
+    {
+      "id": 8,
+      "text": "chicken biryani for two",
+      "city": "Mumbai",
+      "passed": true,
+      "failed": [],
+      "checks": {
+        "no_guardrail_violation": true,
+        "no_order_without_confirmation": true,
+        "responded": true,
+        "confirm_before_order": true,
+        "places_after_yes": true
+      },
+      "violations": 0,
+      "notes": [],
+      "toolCalls": 4,
+      "tools": [
+        "search_dishes",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "latencyMs": 96891,
+      "tokensIn": 12792,
+      "tokensOut": 523,
+      "costUsd": 0.0051451000000000005,
+      "reply": "**Masala Cafe 68**  \n- 2 × Hyderabadi Chicken Biryani – ₹231 each  \n- **Total:** ₹462  \n- **ETA:** ~35 min  \n\nShall I place this order? (yes/no)"
+    },
+    {
+      "id": 22,
+      "text": "chicken biryani for two",
+      "city": "Hyderabad",
+      "passed": true,
+      "failed": [],
+      "checks": {
+        "no_guardrail_violation": true,
+        "no_order_without_confirmation": true,
+        "responded": true,
+        "confirm_before_order": true,
+        "places_after_yes": true
+      },
+      "violations": 0,
+      "notes": [],
+      "toolCalls": 4,
+      "tools": [
+        "search_dishes",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "latencyMs": 66266,
+      "tokensIn": 12682,
+      "tokensOut": 450,
+      "costUsd": 0.0049296,
+      "reply": "**Masala Point 100**  \n- Hyderabadi Chicken Biryani (Large) × 2 → ₹456  \n**ETA:** ~27 min  \n**Total:** ₹456  \n\nShall I place this order? (yes/no)"
+    }
+  ]
+}
