@@ -635,18 +635,30 @@ function Chat({
                   <strong>{user.diet}</strong> and ask before ordering.
                 </div>
               )}
-              {messages.map((m) =>
-                m.parts.map((p: any, i) => (
+              {messages.map((m) => {
+                // Only the LAST search result in a message is shown as dish cards.
+                let lastGrid = -1
+                m.parts.forEach((p: any, i: number) => {
+                  if (
+                    typeof p.type === 'string' &&
+                    p.type.startsWith('tool-') &&
+                    Array.isArray(p.output?.dishes) &&
+                    p.output.dishes.length > 0
+                  )
+                    lastGrid = i
+                })
+                return m.parts.map((p: any, i: number) => (
                   <Part
                     key={`${m.id}-${i}`}
                     role={m.role}
                     part={p}
                     token={token}
+                    showGrid={i === lastGrid}
                     onQuickSend={send}
                     onCartChange={refreshCart}
                   />
-                )),
-              )}
+                ))
+              })}
               {(status === 'submitted' || status === 'streaming') && (
                 <div className="thinking-bubble">
                   <span className="spinner" />
@@ -760,12 +772,14 @@ function Part({
   role,
   part,
   token,
+  showGrid,
   onQuickSend,
   onCartChange,
 }: {
   role: string
   part: any
   token: string
+  showGrid: boolean
   onQuickSend: (t: string) => void
   onCartChange: () => void
 }) {
@@ -788,7 +802,7 @@ function Part({
           onSync={onCartChange}
         />
       )
-    if (Array.isArray(out?.dishes) && out.dishes.length > 0) {
+    if (showGrid && Array.isArray(out?.dishes) && out.dishes.length > 0) {
       return (
         <div className="dish-grid">
           {out.dishes.slice(0, 6).map((d: any) => (
